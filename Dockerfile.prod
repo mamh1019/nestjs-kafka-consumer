@@ -1,0 +1,14 @@
+FROM node:18
+
+WORKDIR /code
+
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+COPY .env.prod ./.env
+RUN npm run build
+
+ENV NODE_ENV=prod
+
+CMD ["node", "dist/main.js"]
